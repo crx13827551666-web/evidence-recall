@@ -1,0 +1,21 @@
+modules:
+  jira:issuePanel:
+    - key: evidence-recall-issue-panel
+      resource: evidence-recall-ui
+      resolver:
+        function: recall-resolver
+      title: Evidence Recall
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: recall-resolver
+      handler: index.handler
+resources:
+  - key: evidence-recall-ui
+    path: build/hosted
+permissions:
+  scopes:
+    - storage:app
+    - read:permission:jira
+app:
+  runtime:
+    name: nodejs24.x
